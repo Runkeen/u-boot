@@ -166,7 +166,14 @@ enum env_location env_get_location(enum env_operation op, int prio)
 		if (IS_ENABLED(CONFIG_ENV_IS_IN_FAT))
 			return ENVL_FAT;
 		break;
-	case BOOT_DEVICE_BOARD:
+	case BOOT_DEVICE_BOARD: 
+		/* for FEL mode */
+		if (prio == 0 && IS_ENABLED(CONFIG_ENV_IS_IN_SPI_FLASH))
+			return ENVL_SPI_FLASH;
+		if (IS_ENABLED(CONFIG_ENV_IS_IN_FAT))
+			return ENVL_FAT;
+		if (IS_ENABLED(CONFIG_ENV_IS_IN_MMC))
+			return ENVL_MMC;	
 		break;
 	default:
 		break;
